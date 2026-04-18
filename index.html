@@ -1,0 +1,55 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você, Com Todo Meu Amor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --rosa-nuvem: #fff5f7; --dourado-suave: #e5c05b; --preto-suave: #2d2d2d; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, var(--rosa-nuvem) 0%, #ffffff 100%); color: var(--preto-suave); overflow-x: hidden; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .fonte-especial { font-family: 'Dancing Script', cursive; }
+        .gold-border { border: 3px solid #ffe4e1; outline: 1px solid var(--dourado-suave); box-shadow: 0 15px 35px rgba(255, 192, 203, 0.4); }
+        .btn-fofo { background: #000; color: var(--dourado-suave); border: 2px solid var(--dourado-suave); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 4px 15px rgba(0,0,0,0.2); position: relative; z-index: 20; }
+        .pulse-animation { animation: pulse-soft 2.5s infinite ease-in-out; }
+        @keyframes pulse-soft { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .card-container { max-width: 550px; width: 92%; background: rgba(255, 255, 255, 0.98); border-radius: 3.5rem; padding: 3rem; position: relative; z-index: 10; }
+        .hidden-section { display: none; opacity: 0; filter: blur(10px); transition: all 0.8s ease; }
+        .show-section { display: block; opacity: 1; filter: blur(0); }
+        .floating-element { position: fixed; pointer-events: none; z-index: 1; animation: floatUp var(--duration) linear infinite; opacity: 0; bottom: -50px; }
+        @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 10% { opacity: var(--max-opacity); } 90% { opacity: var(--max-opacity); } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+        .line-detail { height: 1px; background: linear-gradient(to right, transparent, var(--dourado-suave), transparent); margin: 1.5rem 0; }
+    </style>
+</head>
+<body onload="startFloating()">
+    <div id="step-1" class="text-center">
+        <div class="mb-8 flex justify-center"><span class="fonte-especial text-3xl text-pink-300 animate-bounce">Para você...</span></div>
+        <button onclick="revealLetter()" class="btn-fofo pulse-animation px-12 py-6 rounded-full text-lg font-medium uppercase tracking-widest">Abra-me para sua surpresa</button>
+    </div>
+    <div id="step-2" class="card-container gold-border hidden-section">
+        <div class="text-center mb-6"><span class="fonte-especial text-4xl text-pink-400">Amandita</span><div class="line-detail"></div></div>
+        <div class="text-zinc-800 text-md leading-relaxed space-y-4 text-justify">
+            <p>Oi, meu amor! Sou eu, a Amandita. Eu sei que te conheci há pouco tempo, estamos conversando só há quatro ou cinco dias mas, para mim, parece que já faz muito tempo. A nossa conexão foi instantânea; gostei de você desde o primeiro momento e estar com você estes dias está sendo incrível.</p>
+            <p>Tem gente que prefere ir com calma, que espera o 'tempo certo', mas eu acho que, quando há sentimento, nada é cedo ou tarde demais. Não existe tempo; só existe o que o coração sente. E o meu, neste momento, só quer amar você.</p>
+            <p class="font-medium text-center italic mt-6">Eu acho que essa é a definição do agora: o momento perfeito para eu vir aqui te perguntar...</p>
+        </div>
+        <div class="text-center mt-10"><button onclick="revealQuestion()" class="btn-fofo px-8 py-3 rounded-2xl text-sm uppercase font-bold tracking-tighter">Clique aqui</button></div>
+    </div>
+    <div id="step-3" class="card-container gold-border hidden-section text-center">
+        <h2 class="text-4xl md:text-5xl text-zinc-800 mb-8 leading-tight">Você aceita <br><span class="fonte-especial text-pink-500 text-7xl block mt-2">namorar</span> <span class="text-3xl">comigo?</span></h2>
+        <button onclick="celebrate()" class="bg-pink-400 text-white px-14 py-4 rounded-full text-xl font-bold shadow-lg hover:bg-pink-500 transition-all transform hover:scale-110">SIM! ✨</button>
+    </div>
+    <script>
+        function revealLetter() { document.getElementById('step-1').style.display = 'none'; document.getElementById('step-2').classList.add('show-section'); }
+        function revealQuestion() { document.getElementById('step-2').classList.remove('show-section'); setTimeout(() => { document.getElementById('step-2').style.display = 'none'; document.getElementById('step-3').classList.add('show-section'); }, 500); }
+        function celebrate() { for(let i=0; i<80; i++) { setTimeout(createFloatingElement, i * 50); } const overlay = document.createElement('div'); overlay.className = 'fixed inset-0 bg-white/95 z-[100] flex items-center justify-center p-8 text-center'; overlay.innerHTML = `<div><div class="text-8xl mb-6">💖</div><h1 class="fonte-especial text-6xl text-pink-500 mb-4">Sim!</h1><p class="text-2xl text-zinc-700 mb-2">Obrigada por me fazer a pessoa mais feliz!</p><p class="text-zinc-500 italic">Prometo cuidar sempre do nosso amor.</p></div>`; document.body.appendChild(overlay); }
+        function createFloatingElement() { const el = document.createElement('div'); el.className = 'floating-element'; const items = ['🌸', '♥', '✨', '💖', '💕', '🌷', '🤍']; el.innerHTML = items[Math.floor(Math.random() * items.length)]; const left = Math.random() * 100; const size = Math.random() * (35 - 15) + 15; const duration = Math.random() * (10 - 5) + 5; const opacity = Math.random() * (0.8 - 0.3) + 0.3; el.style.left = left + 'vw'; el.style.fontSize = size + 'px'; el.style.setProperty('--duration', duration + 's'); el.style.setProperty('--max-opacity', opacity); document.body.appendChild(el); setTimeout(() => el.remove(), duration * 1000); }
+        function startFloating() { for(let i=0; i<15; i++) { setTimeout(createFloatingElement, Math.random() * 3000); } setInterval(createFloatingElement, 400); }
+    </script>
+</body>
+</html>
+
+
+```
